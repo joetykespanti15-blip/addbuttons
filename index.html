@@ -1,0 +1,67 @@
+<body>
+    <div id="banner" style="background-color: #fff9c4; border: 2px solid #333; padding: 20px; width: 650px; margin-bottom: 20px; box-shadow: 3px 3px 5px rgba(0,0,0,0.1);">
+        <h2 style="margin-top: 0; font-family: sans-serif;">Things I Want to Explore in My Lifetime</h2>
+        <ul id="exploration-list" style="line-height: 1.6;">
+            <li>Scuba diving in the Great Barrier Reef</li>
+            <li>Mastering Machine Learning and AI integration</li>
+            <li>Backpacking through Northern Europe</li>
+            <li>Learning to play the cello</li>
+        </ul>
+    </div>
+
+    <div style="margin-bottom: 20px; font-family: sans-serif;">
+        <label for="new-item-input">Add New:</label>
+        <input type="text" id="new-item-input" placeholder="Enter a new goal..." style="padding: 5px; width: 200px;">
+    </div>
+
+    <div style="display: flex; gap: 10px;">
+        <button id="font-btn" style="background-color: #efefef; border: 1px solid #767676; width: 180px; height: 100px; font-size: 18px; cursor: pointer;">
+            Change font family
+        </button>
+        
+        <button id="bold-btn" style="background-color: #efefef; border: 1px solid #767676; width: 180px; height: 100px; font-size: 18px; cursor: pointer;">
+            Make items bold
+        </button>
+
+        <button id="add-btn" style="background-color: #efefef; border: 1px solid #767676; width: 180px; height: 100px; font-size: 18px; cursor: pointer;">
+            Add new item on the list
+        </button>
+    </div>
+
+    <script>
+        // Select elements
+        const list = document.getElementById('exploration-list');
+        const input = document.getElementById('new-item-input');
+        const addBtn = document.getElementById('add-btn');
+        const fontBtn = document.getElementById('font-btn');
+        const boldBtn = document.getElementById('bold-btn');
+
+        // Documentation: Function to add new item from the input field
+        addBtn.addEventListener('click', function() {
+            const val = input.value.trim();
+            if (val !== "") {
+                const li = document.createElement('li');
+                li.textContent = val;
+                list.appendChild(li);
+                input.value = ""; // Reset input field
+            }
+        });
+
+        // Documentation: Function to cycle through specific font families
+        let fontState = 0;
+        fontBtn.addEventListener('click', function() {
+            const fonts = ["'Courier New', monospace", "Georgia, serif", "Arial, sans-serif", "cursive"];
+            fontState = (fontState + 1) % fonts.length;
+            list.style.fontFamily = fonts[fontState];
+        });
+
+        // Documentation: Function to toggle the font weight between normal and bold
+        boldBtn.addEventListener('click', function() {
+            if (list.style.fontWeight === "bold") {
+                list.style.fontWeight = "normal";
+            } else {
+                list.style.fontWeight = "bold";
+            }
+        });
+    </script>
+</body>

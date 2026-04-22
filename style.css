@@ -1,0 +1,38 @@
+body {
+    background-color: lightcyan;
+}
+
+.banner {
+    background-color: beige;
+    padding: 20px;
+    border-radius: 5px;
+    margin-bottom: 20px;
+}
+
+.banner h2 {
+    margin-top: 0;
+}
+
+.banner ul {
+    list-style: disc;
+    margin-left: 20px;
+}
+
+.controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.control-group {
+    display: flex;
+    gap: 10px;
+}
+
+button {
+    padding: 8px 12px;
+    background-color: white;
+    border: 1px solid gray;
+    border-radius: 4px;
+    cursor: pointer;
+}
